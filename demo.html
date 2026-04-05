@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>उपक्रम ६ - नवीन प्रसारमाध्यमे आणि समाजमाध्यम साक्षरता</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6D00;
+    --saffron-light: #FF9A3C;
+    --navy: #0D1B4B;
+    --navy-mid: #1A2E6B;
+    --gold: #F5C842;
+    --cream: #FFF8EE;
+    --white: #FFFFFF;
+    --text-dark: #1A1A2E;
+    --green-accent: #1B5E3B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Mukta', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(255,109,0,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(245,200,66,0.12) 0%, transparent 60%);
+  }
+
+  .mandala-bg {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,109,0,0.12);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: rotateSlow 40s linear infinite;
+  }
+  .mandala-bg::before {
+    content:'';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,200,66,0.10);
+  }
+  .mandala-bg::after {
+    content:'';
+    position: absolute;
+    inset: 100px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255,109,0,0.08);
+  }
+
+  @keyframes rotateSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .upkram-label {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--saffron-light);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp .8s .2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(28px, 5vw, 58px);
+    color: var(--white);
+    text-align: center;
+    line-height: 1.3;
+    max-width: 900px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp .9s .4s forwards;
+  }
+
+  .hero-title span {
+    color: var(--saffron-light);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(255,255,255,0.55);
+    margin-top: 28px;
+    letter-spacing: 1px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp .9s .6s forwards;
+  }
+
+  .hero-divider {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    margin: 32px auto 0;
+    border-radius: 2px;
+    opacity: 0;
+    animation: fadeUp .9s .8s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '↓';
+    font-size: 20px;
+    color: var(--saffron-light);
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(-8px);} }
+
+  /* ─── NAV ───────────────────────────────────────── */
+  nav {
+    background: var(--navy);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--saffron);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+  nav a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    padding: 18px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all .3s;
+  }
+  nav a:hover {
+    color: var(--saffron-light);
+    border-bottom-color: var(--saffron-light);
+  }
+
+  /* ─── SECTION WRAPPER ───────────────────────────── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--saffron);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 40px;
+  }
+
+  /* ─── INTRO CARDS ───────────────────────────────── */
+  .intro-wrap {
+    background: var(--navy);
+    padding: 80px 0;
+  }
+
+  .intro-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  @media(max-width:700px){ .intro-grid{ grid-template-columns:1fr; } }
+
+  .intro-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,109,0,0.15);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background .3s;
+  }
+  .intro-card:hover { background: rgba(255,109,0,0.08); }
+  .intro-card::before {
+    content:'';
+    position: absolute;
+    top:0; left:0;
+    width:4px; height:100%;
+    background: linear-gradient(180deg, var(--saffron), var(--gold));
+  }
+
+  .intro-card-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--saffron-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .intro-card h3 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  .intro-card p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ─── SUCHNA (15 TIPS) ──────────────────────────── */
+  .suchna-section { background: var(--cream); }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .tip-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 4px;
+    padding: 28px 28px 28px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    border-left: 4px solid var(--saffron);
+  }
+  .tip-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(255,109,0,0.12);
+  }
+  .tip-card:nth-child(3n+2) { border-left-color: var(--navy); }
+  .tip-card:nth-child(3n) { border-left-color: var(--green-accent); }
+
+  .tip-num {
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(255,109,0,0.08);
+    position: absolute;
+    right: 16px; top: 8px;
+    line-height: 1;
+    font-family: 'Mukta', sans-serif;
+  }
+  .tip-card:nth-child(3n+2) .tip-num { color: rgba(13,27,75,0.07); }
+  .tip-card:nth-child(3n) .tip-num { color: rgba(27,94,59,0.07); }
+
+  .tip-text {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-dark);
+    position: relative;
+  }
+
+  /* ─── POSTER ─────────────────────────────────────── */
+  .poster-section {
+    background: var(--navy);
+    padding: 80px 0;
+  }
+
+  .poster-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .poster-frame {
+    border: 1px solid rgba(255,109,0,0.3);
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(255,109,0,0.06) 0%, transparent 50%),
+      rgba(255,255,255,0.03);
+    margin-top: 40px;
+  }
+
+  .poster-frame::before,
+  .poster-frame::after {
+    content: '';
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--saffron);
+    border-style: solid;
+  }
+  .poster-frame::before { top:12px; left:12px; border-width:2px 0 0 2px; }
+  .poster-frame::after  { bottom:12px; right:12px; border-width:0 2px 2px 0; }
+
+  .poster-tag {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--saffron-light);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .poster-heading {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(22px, 3.5vw, 42px);
+    color: var(--white);
+    margin-bottom: 32px;
+    line-height: 1.3;
+  }
+  .poster-heading span { color: var(--gold); }
+
+  .poster-quote {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(16px, 2.5vw, 26px);
+    color: var(--saffron-light);
+    font-style: italic;
+    margin-bottom: 48px;
+    padding: 24px;
+    border-top: 1px solid rgba(255,109,0,0.2);
+    border-bottom: 1px solid rgba(255,109,0,0.2);
+  }
+
+  .poster-messages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .pm-tag {
+    background: rgba(255,109,0,0.12);
+    border: 1px solid rgba(255,109,0,0.3);
+    color: var(--saffron-light);
+    padding: 10px 20px;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    transition: all .3s;
+  }
+  .pm-tag:hover {
+    background: var(--saffron);
+    color: var(--white);
+    border-color: var(--saffron);
+  }
+
+  .poster-icons {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    color: rgba(255,255,255,0.3);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .poster-icon-item { display:flex; align-items:center; gap:8px; }
+  .pi-dot { width:8px; height:8px; border-radius:50%; background:var(--saffron-light); opacity:.6; }
+
+  /* ─── OPINION & CONCLUSION ──────────────────────── */
+  .opinion-section { background: var(--cream); }
+
+  .opinion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  @media(max-width:700px){ .opinion-grid{ grid-template-columns:1fr; } }
+
+  .opinion-card {
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .opinion-card.saffron-card {
+    background: var(--saffron);
+    color: var(--white);
+  }
+  .opinion-card.navy-card {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .opinion-card h3 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 26px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .opinion-card h3::before {
+    content: '';
+    width: 36px; height: 3px;
+    background: currentColor;
+    opacity: .4;
+    flex-shrink: 0;
+  }
+
+  .opinion-card p {
+    font-size: 15px;
+    line-height: 1.95;
+    opacity: .85;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  footer {
+    background: #060C1E;
+    text-align: center;
+    padding: 40px 24px;
+    color: rgba(255,255,255,0.2);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  footer span { color: var(--saffron); }
+
+  /* ─── SCROLLBAR ──────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+
+  /* ─── FADE-IN ON SCROLL ──────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="mandala-bg"></div>
+  <div class="upkram-label">उपक्रम - ६</div>
+  <h1 class="hero-title">
+    नवीन प्रसारमाध्यमे आणि समाजमाध्यम<br>
+    <span>विषयक साक्षरता व दक्षता</span>
+  </h1>
+  <p class="hero-subtitle">दिनांक: ४/५/२०२६</p>
+  <div class="hero-divider"></div>
+  <div class="scroll-hint">खाली जा</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#prastavana">१. प्रस्तावना</a>
+  <a href="#suchna">२. सूचना</a>
+  <a href="#poster">३. पोस्टर</a>
+  <a href="#abhipray">४. अभिप्राय</a>
+  <a href="#samarop">५. समारोप</a>
+</nav>
+
+<!-- INTRO -->
+<div class="intro-wrap" id="prastavana">
+  <div class="intro-grid">
+    <div class="intro-card reveal">
+      <div class="intro-card-label">अ) नवीन प्रसार माध्यमे आणि समाज माध्यमे</div>
+      <h3>डिजिटल युगातील माध्यमांची भूमिका</h3>
+      <p>आजच्या डिजिटल युगात, तंत्रज्ञान आणि इंटरनेटमुळे नवीन प्रसारमाध्यमांची संख्या दिवसागणिक वाढत आहे. टेलिव्हिजन, रेडिओ, वृत्तपत्र यांसारख्या पारंपरिक माध्यमांव्यतिरिक्त, सोशल मीडिया, ऑनलाइन न्यूज पोर्टल्स, युट्यूब, फेसबुक, ट्विटर, इंस्टाग्राम, टिकटोक इत्यादी विविध सामाजिक माध्यमे ही आजकालच्या जीवनाचा अविभाज्य भाग बनली आहेत. या माध्यमांमुळे माहिती वेगाने प्रसारित होते, लोकांपर्यंत पोहोचते, पण त्याचबरोबर चुकीची, भ्रामक आणि खोटी माहिती देखील वेगाने पसरते. त्यामुळे, या माध्यमांचा जबाबदारीने वापर करणे आवश्यक आहे.</p>
+    </div>
+    <div class="intro-card reveal">
+      <div class="intro-card-label">ब) नवीन प्रसार माध्यमे आणि समाजमाध्यमे साक्षरता</div>
+      <h3>साक्षरतेची गरज आणि महत्त्व</h3>
+      <p>या माध्यमांचा योग्य व जबाबदारीने वापर करण्यासाठी, समाजातील प्रत्येक व्यक्तीला या माध्यमांची साक्षरता असावी. म्हणजेच, कोणती माहिती खरी आहे, कोणती अफवा आहे, काय खरे आणि काय खोटे, याची ओळख पटवणे, तसेच सोशल मीडियाचा सकारात्मक व रचनात्मक वापर करणे आवश्यक आहे. समाजमाध्यमांची योग्य माहिती व दक्षता हीच सामाजिक जागस्कता व शिक्षणाचा भाग आहे. त्यामुळे, या माध्यमांवर योग्य प्रकारे व सावधगिरीने वागणे आवश्यक आहे. या संदर्भात जागस्कता आणि साक्षरता वाढवण्यासाठी विविध योजना व शिक्षण कार्यक्रम राबवले जात आहेत.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUCHNA -->
+<section class="suchna-section" id="suchna">
+  <div class="section-tag reveal">२. सूचना</div>
+  <h2 class="section-title reveal">१५ महत्त्वाच्या सूचना</h2>
+
+  <div class="tips-grid">
+    <div class="tip-card reveal">
+      <span class="tip-num">१</span>
+      <p class="tip-text">माहितीची खरीखुरी पडताळणी करा. सोशल मीडियावर काहीही बातमी दिसल्यावर तिची पुष्टी करा, त्यासाठी अधिकृत स्रोतांवर विश्वास ठेवा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">२</span>
+      <p class="tip-text">विश्वसनीय स्रोतांपासून माहिती घ्या. अधिकृत न्यूज पोर्टल्स, सरकारी वेबसाईट्स, शैक्षणिक संस्थांची माहिती हीच विश्वासार्ह मानावी.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">३</span>
+      <p class="tip-text">अति वेगाने शेअरिंग टाळा. बातम्या व माहितीची पडताळणी न करता, त्यांना अनावश्यकपणे शेअर करू नका.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">४</span>
+      <p class="tip-text">सामाजिक माध्यमांवर सद्विचार व सकारात्मक संदेश प्रसारित करा. समाजात बंधुत्व व सहृदयता वाढवा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">५</span>
+      <p class="tip-text">खोट्या बातम्यांपासून सावध रहा. अफवा व भ्रामक माहिती पसरवू नका, कारण त्याचा समाजावर वाईट परिणाम होतो.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">६</span>
+      <p class="tip-text">वाचकांना योग्य माहिती देण्यावर लक्ष केंद्रित करा. आपली माहिती खरी व उपयुक्त ठेवा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">७</span>
+      <p class="tip-text">आपल्या गोपनीयतेची काळजी घ्या. खाजगी माहिती, पासवर्ड व इतर गोपनीय डेटाची काळजी घ्या.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">८</span>
+      <p class="tip-text">सामाजिक माध्यमांचा वापर शिक्षण व जागस्कतेसाठी करा. ज्ञान व माहिती वाढवण्याचा माध्यम म्हणून वापरा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">९</span>
+      <p class="tip-text">सोशल मीडियावर शिस्तबद्ध व सभ्यतेने वागा. कोणाशीही अनावश्यक वादविवाद टाळा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">१०</span>
+      <p class="tip-text">विविध विषयांवर माहिती वाचन करा. शिक्षणात्मक व रचनात्मक सामग्रीचा वापर करा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">११</span>
+      <p class="tip-text">सामाजिक संवादात सौंदर्य व सभ्यता राखा. भाषेचा योग्य वापर करा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">१२</span>
+      <p class="tip-text">फेक न्यूज व अफवा पसरवू नका. त्यापासून समाजाला वाचवा, कारण त्याचा समाजावर वाईट परिणाम होतो.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">१३</span>
+      <p class="tip-text">सामाजिक संदर्भातील बातम्यांमध्ये जागस्कता वाढवा. समाजाची योग्य माहिती घ्यावी.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">१४</span>
+      <p class="tip-text">सामाजिक माध्यमांचा वापर करताना सुरक्षिततेची काळजी घ्या. खाजगी माहिती व सावधगिरी बाळगा.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-num">१५</span>
+      <p class="tip-text">नवीन तंत्रज्ञान व सोशल मीडियाचे शिक्षण घ्या. यामुळे आपली दक्षता व माहिती अधिक वाढेल.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POSTER -->
+<div class="poster-section" id="poster">
+  <div class="poster-inner">
+    <div class="section-tag reveal" style="color:var(--saffron-light);">३. पोस्टर - भित्तीपत्रिका</div>
+    <h2 class="section-title reveal" style="color:var(--white);">पोस्टरची कल्पना</h2>
+
+    <div class="poster-frame reveal">
+      <div class="poster-tag">शीर्षक</div>
+      <h2 class="poster-heading">
+        "सोशल मीडिया व नवीन माध्यमांची<br>
+        <span>योग्य माहिती व दक्षता"</span>
+      </h2>
+      <p class="poster-quote">"माहितीची खरीखुरी जाणीव, समाजाला समृद्ध करेल."</p>
+
+      <div class="poster-messages">
+        <span class="pm-tag">📵 खोट्या बातम्या टाळा</span>
+        <span class="pm-tag">✅ विश्वसनीय स्रोतांवर विश्वास ठेवा</span>
+        <span class="pm-tag">💚 सकारात्मक संदेश प्रसारित करा</span>
+        <span class="pm-tag">🔒 गोपनीयतेची काळजी घ्या</span>
+        <span class="pm-tag">📚 शिक्षण व जागस्कतेसाठी सोशल मीडियाचा वापर करा</span>
+      </div>
+
+      <div class="poster-icons">
+        <div class="poster-icon-item"><span class="pi-dot"></span>स्मार्टफोन</div>
+        <div class="poster-icon-item"><span class="pi-dot"></span>सोशल मीडिया चिन्हे</div>
+        <div class="poster-icon-item"><span class="pi-dot"></span>सत्यता तपासणारा माणूस</div>
+        <div class="poster-icon-item"><span class="pi-dot"></span>सकारात्मक संदेश देणारे लोक</div>
+        <div class="poster-icon-item"><span class="pi-dot"></span>जागस्कता दर्शविणारे चिन्ह</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPINION & CONCLUSION -->
+<section class="opinion-section" id="abhipray">
+  <div class="section-tag reveal">४ व ५. अभिप्राय व समारोप</div>
+  <h2 class="section-title reveal">उपक्रमाचे निष्कर्ष</h2>
+  <div class="opinion-grid">
+    <div class="opinion-card saffron-card reveal" id="abhipray-card">
+      <h3>अभिप्राय</h3>
+      <p>या उपक्रमानंतर, विद्यार्थ्यांनी सोशल मीडिया व नवीन माध्यमांची योग्य व जबाबदारीने वापर करण्याची गरज ओळखली. त्यांनी आपली माहिती व साक्षरता वाढवली आणि समाजमाध्यमांवर योग्य संदेश पोहोचवण्याचा प्रयत्न केला. अनेक विद्यार्थ्यांनी या उपक्रमामुळे सोशल मीडिया वापरात सावधगिरी घेण्याची गरज समजली, असे अभिप्राय मिळाले. विद्यार्थ्यांनी आपली जागस्कता वाढवली, अफवा टाळण्याचे महत्त्व समजले व त्यांनी समाजाला माहिती व जागस्कता देण्याचे काम केले.</p>
+    </div>
+    <div class="opinion-card navy-card reveal" id="samarop-card">
+      <h3 id="samarop">समारोप</h3>
+      <p>नवीन माध्यमे व समाजमाध्यमे समाजात मोठ्या प्रमाणावर वापरली जात आहेत. त्यांचा योग्य व जबाबदारीने वापर व दक्षता आवश्यक आहे. या उपक्रमातून विद्यार्थ्यांनी जागस्कता व माहितीची साखर केली. भविष्यात, या माध्यमांचा योग्य व सुरक्षित वापर करून समाजाला शिक्षित करणे हेच आमचे उद्दिष्ट आहे. समाजात सकारात्मक बदल घडवण्यासाठी, विद्यार्थ्यांनी या शिक्षणाचा वापर करावा व समाजाला पुढे घेऊन जावे, हीच आपली इच्छा आहे.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>उपक्रम - ६ &nbsp;|&nbsp; <span>नवीन प्रसारमाध्यमे आणि समाजमाध्यम साक्षरता</span> &nbsp;|&nbsp; दिनांक: ४/५/२०२६</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
